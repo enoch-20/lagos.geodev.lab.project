@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.tif
+*.tiff
+*.zip
+.ipynb_checkpoints/
