@@ -1,0 +1,27 @@
+{
+"type": "FeatureCollection",
+"name": "lga_centroids",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "lga": "Agege", "state": "Lagos", "shapeID": "84004449B73872161569833" }, "geometry": { "type": "Point", "coordinates": [ 3.316175272989991, 6.623936387314057 ] } },
+{ "type": "Feature", "properties": { "lga": "Ajeromi/Ifelodun", "state": "Lagos", "shapeID": "84004449B73543212196337" }, "geometry": { "type": "Point", "coordinates": [ 3.337190651659708, 6.455442843992889 ] } },
+{ "type": "Feature", "properties": { "lga": "Alimosho", "state": "Lagos", "shapeID": "84004449B29076899605468" }, "geometry": { "type": "Point", "coordinates": [ 3.255611503457791, 6.574017025729454 ] } },
+{ "type": "Feature", "properties": { "lga": "Amuwo Odofin", "state": "Lagos", "shapeID": "84004449B36496872247352" }, "geometry": { "type": "Point", "coordinates": [ 3.278543884729057, 6.436630803683694 ] } },
+{ "type": "Feature", "properties": { "lga": "Apapa", "state": "Lagos", "shapeID": "84004449B35366216247234" }, "geometry": { "type": "Point", "coordinates": [ 3.370973147920928, 6.435497443957614 ] } },
+{ "type": "Feature", "properties": { "lga": "Badagry", "state": "Lagos", "shapeID": "84004449B84216110983229" }, "geometry": { "type": "Point", "coordinates": [ 2.914632492704534, 6.440988352759316 ] } },
+{ "type": "Feature", "properties": { "lga": "Epe", "state": "Lagos", "shapeID": "84004449B94777042282922" }, "geometry": { "type": "Point", "coordinates": [ 3.969424751259351, 6.553820529990925 ] } },
+{ "type": "Feature", "properties": { "lga": "Eti Osa", "state": "Lagos", "shapeID": "84004449B15784504284325" }, "geometry": { "type": "Point", "coordinates": [ 3.543337113040157, 6.452746085365585 ] } },
+{ "type": "Feature", "properties": { "lga": "Ibeju Lekki", "state": "Lagos", "shapeID": "84004449B21956996023471" }, "geometry": { "type": "Point", "coordinates": [ 3.90062182375028, 6.455515941421747 ] } },
+{ "type": "Feature", "properties": { "lga": "Ifako/Ijaye", "state": "Lagos", "shapeID": "84004449B27690411832274" }, "geometry": { "type": "Point", "coordinates": [ 3.30938776695054, 6.663583325792777 ] } },
+{ "type": "Feature", "properties": { "lga": "Ikeja", "state": "Lagos", "shapeID": "84004449B75625532228228" }, "geometry": { "type": "Point", "coordinates": [ 3.349482134331079, 6.603272286671479 ] } },
+{ "type": "Feature", "properties": { "lga": "Ikorodu", "state": "Lagos", "shapeID": "84004449B46287859256713" }, "geometry": { "type": "Point", "coordinates": [ 3.567171715161014, 6.611937364127811 ] } },
+{ "type": "Feature", "properties": { "lga": "Kosofe", "state": "Lagos", "shapeID": "84004449B70550232060672" }, "geometry": { "type": "Point", "coordinates": [ 3.399697737117127, 6.601758196324225 ] } },
+{ "type": "Feature", "properties": { "lga": "Lagos Island", "state": "Lagos", "shapeID": "84004449B39593366386599" }, "geometry": { "type": "Point", "coordinates": [ 3.394970144918006, 6.453845315506083 ] } },
+{ "type": "Feature", "properties": { "lga": "Lagos Mainland", "state": "Lagos", "shapeID": "84004449B16278923839149" }, "geometry": { "type": "Point", "coordinates": [ 3.383035528597708, 6.500408057196521 ] } },
+{ "type": "Feature", "properties": { "lga": "Mushin", "state": "Lagos", "shapeID": "84004449B96719274875010" }, "geometry": { "type": "Point", "coordinates": [ 3.34978458529495, 6.531958496317358 ] } },
+{ "type": "Feature", "properties": { "lga": "Ojo", "state": "Lagos", "shapeID": "84004449B67768216997954" }, "geometry": { "type": "Point", "coordinates": [ 3.157341278717156, 6.455474933000764 ] } },
+{ "type": "Feature", "properties": { "lga": "Oshodi/Isolo", "state": "Lagos", "shapeID": "84004449B79945760705311" }, "geometry": { "type": "Point", "coordinates": [ 3.313405873948136, 6.538973539124904 ] } },
+{ "type": "Feature", "properties": { "lga": "Shomolu", "state": "Lagos", "shapeID": "84004449B52501720527002" }, "geometry": { "type": "Point", "coordinates": [ 3.383078926354192, 6.538122869611924 ] } },
+{ "type": "Feature", "properties": { "lga": "Surulere", "state": "Lagos", "shapeID": "84004449B42525369352052" }, "geometry": { "type": "Point", "coordinates": [ 3.346512358783325, 6.492923493796584 ] } }
+]
+}

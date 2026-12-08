@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "my_flood_watch_points",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "lga": "Alimosho", "state": "Lagos", "shapeID": "84004449B29076899605468", "note": "sample flood-watch location near LGA centroid (illustrative)" }, "geometry": { "type": "Point", "coordinates": [ 3.255611503457791, 6.574017025729454 ] } },
+{ "type": "Feature", "properties": { "lga": "Badagry", "state": "Lagos", "shapeID": "84004449B84216110983229", "note": "sample flood-watch location near LGA centroid (illustrative)" }, "geometry": { "type": "Point", "coordinates": [ 2.914632492704534, 6.440988352759316 ] } },
+{ "type": "Feature", "properties": { "lga": "Eti Osa", "state": "Lagos", "shapeID": "84004449B15784504284325", "note": "sample flood-watch location near LGA centroid (illustrative)" }, "geometry": { "type": "Point", "coordinates": [ 3.543337113040157, 6.452746085365585 ] } },
+{ "type": "Feature", "properties": { "lga": "Ikorodu", "state": "Lagos", "shapeID": "84004449B46287859256713", "note": "sample flood-watch location near LGA centroid (illustrative)" }, "geometry": { "type": "Point", "coordinates": [ 3.567171715161014, 6.611937364127811 ] } },
+{ "type": "Feature", "properties": { "lga": "Lagos Island", "state": "Lagos", "shapeID": "84004449B39593366386599", "note": "sample flood-watch location near LGA centroid (illustrative)" }, "geometry": { "type": "Point", "coordinates": [ 3.394970144918006, 6.453845315506083 ] } }
+]
+}
