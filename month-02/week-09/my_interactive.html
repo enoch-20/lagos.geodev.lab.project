@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_6352812195ac33e263d79814c9d770af {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_6352812195ac33e263d79814c9d770af" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_6352812195ac33e263d79814c9d770af = L.map(
+                "map_6352812195ac33e263d79814c9d770af",
+                {
+                    center: [6.549540384875195, 3.442028621981942],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_6352812195ac33e263d79814c9d770af);
+
+            
+
+        
+    
+            var tile_layer_ef98599ef72e90ba9d0ba1753764b488 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ef98599ef72e90ba9d0ba1753764b488.addTo(map_6352812195ac33e263d79814c9d770af);
+        
+    
+            map_6352812195ac33e263d79814c9d770af.fitBounds(
+                [[6.435497443957614, 2.9146324927045337], [6.663583325792777, 3.969424751259351]],
+                {}
+            );
+        
+    
+        function geo_json_519554a5a87fcffd317c0585a87690b3_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "red", "fillColor": "red", "fillOpacity": 0.5, "weight": 2};
+            }
+        }
+        function geo_json_519554a5a87fcffd317c0585a87690b3_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.75};
+            }
+        }
+        function geo_json_519554a5a87fcffd317c0585a87690b3_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#3388ff",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3388ff",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 2,
+};
+            
+            let style = geo_json_519554a5a87fcffd317c0585a87690b3_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_519554a5a87fcffd317c0585a87690b3_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_519554a5a87fcffd317c0585a87690b3.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_519554a5a87fcffd317c0585a87690b3_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_519554a5a87fcffd317c0585a87690b3 = L.geoJson(null, {
+                onEachFeature: geo_json_519554a5a87fcffd317c0585a87690b3_onEachFeature,
+            
+                style: geo_json_519554a5a87fcffd317c0585a87690b3_styler,
+                pointToLayer: geo_json_519554a5a87fcffd317c0585a87690b3_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_519554a5a87fcffd317c0585a87690b3_add (data) {
+            geo_json_519554a5a87fcffd317c0585a87690b3
+                .addData(data);
+        }
+            geo_json_519554a5a87fcffd317c0585a87690b3_add({"bbox": [2.9146324927045337, 6.435497443957614, 3.969424751259351, 6.663583325792777], "features": [{"bbox": [3.3161752729899914, 6.623936387314057, 3.3161752729899914, 6.623936387314057], "geometry": {"coordinates": [3.3161752729899914, 6.623936387314057], "type": "Point"}, "id": "0", "properties": {"__folium_color": "red", "area_km2": 12.153200220937935, "lga": "Agege", "shapeID": "84004449B73872161569833", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.3371906516597076, 6.4554428439928895, 3.3371906516597076, 6.4554428439928895], "geometry": {"coordinates": [3.3371906516597076, 6.4554428439928895], "type": "Point"}, "id": "1", "properties": {"__folium_color": "red", "area_km2": 12.389217638154141, "lga": "Ajeromi/Ifelodun", "shapeID": "84004449B73543212196337", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.2556115034577906, 6.574017025729454, 3.2556115034577906, 6.574017025729454], "geometry": {"coordinates": [3.2556115034577906, 6.574017025729454], "type": "Point"}, "id": "2", "properties": {"__folium_color": "red", "area_km2": 182.72967452550938, "lga": "Alimosho", "shapeID": "84004449B29076899605468", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.278543884729057, 6.436630803683694, 3.278543884729057, 6.436630803683694], "geometry": {"coordinates": [3.278543884729057, 6.436630803683694], "type": "Point"}, "id": "3", "properties": {"__folium_color": "red", "area_km2": 114.51106057190559, "lga": "Amuwo Odofin", "shapeID": "84004449B36496872247352", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.370973147920928, 6.435497443957614, 3.370973147920928, 6.435497443957614], "geometry": {"coordinates": [3.370973147920928, 6.435497443957614], "type": "Point"}, "id": "4", "properties": {"__folium_color": "red", "area_km2": 37.2630636876796, "lga": "Apapa", "shapeID": "84004449B35366216247234", "state": "Lagos"}, "type": "Feature"}, {"bbox": [2.9146324927045337, 6.440988352759316, 2.9146324927045337, 6.440988352759316], "geometry": {"coordinates": [2.9146324927045337, 6.440988352759316], "type": "Point"}, "id": "5", "properties": {"__folium_color": "red", "area_km2": 438.92960558016637, "lga": "Badagry", "shapeID": "84004449B84216110983229", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.969424751259351, 6.553820529990925, 3.969424751259351, 6.553820529990925], "geometry": {"coordinates": [3.969424751259351, 6.553820529990925], "type": "Point"}, "id": "6", "properties": {"__folium_color": "red", "area_km2": 1314.4190188947973, "lga": "Epe", "shapeID": "84004449B94777042282922", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.5433371130401565, 6.452746085365585, 3.5433371130401565, 6.452746085365585], "geometry": {"coordinates": [3.5433371130401565, 6.452746085365585], "type": "Point"}, "id": "7", "properties": {"__folium_color": "red", "area_km2": 177.65027454918888, "lga": "Eti Osa", "shapeID": "84004449B15784504284325", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.9006218237502797, 6.455515941421747, 3.9006218237502797, 6.455515941421747], "geometry": {"coordinates": [3.9006218237502797, 6.455515941421747], "type": "Point"}, "id": "8", "properties": {"__folium_color": "red", "area_km2": 415.8343964381398, "lga": "Ibeju Lekki", "shapeID": "84004449B21956996023471", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.3093877669505396, 6.663583325792777, 3.3093877669505396, 6.663583325792777], "geometry": {"coordinates": [3.3093877669505396, 6.663583325792777], "type": "Point"}, "id": "9", "properties": {"__folium_color": "red", "area_km2": 32.12822104668429, "lga": "Ifako/Ijaye", "shapeID": "84004449B27690411832274", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.349482134331079, 6.603272286671479, 3.349482134331079, 6.603272286671479], "geometry": {"coordinates": [3.349482134331079, 6.603272286671479], "type": "Point"}, "id": "10", "properties": {"__folium_color": "red", "area_km2": 40.89669981341673, "lga": "Ikeja", "shapeID": "84004449B75625532228228", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.567171715161014, 6.611937364127811, 3.567171715161014, 6.611937364127811], "geometry": {"coordinates": [3.567171715161014, 6.611937364127811], "type": "Point"}, "id": "11", "properties": {"__folium_color": "red", "area_km2": 412.21205220230996, "lga": "Ikorodu", "shapeID": "84004449B46287859256713", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.399697737117127, 6.601758196324225, 3.399697737117127, 6.601758196324225], "geometry": {"coordinates": [3.399697737117127, 6.601758196324225], "type": "Point"}, "id": "12", "properties": {"__folium_color": "red", "area_km2": 61.00136384054386, "lga": "Kosofe", "shapeID": "84004449B70550232060672", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.3949701449180063, 6.453845315506083, 3.3949701449180063, 6.453845315506083], "geometry": {"coordinates": [3.3949701449180063, 6.453845315506083], "type": "Point"}, "id": "13", "properties": {"__folium_color": "red", "area_km2": 5.108787547636686, "lga": "Lagos Island", "shapeID": "84004449B39593366386599", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.383035528597708, 6.5004080571965215, 3.383035528597708, 6.5004080571965215], "geometry": {"coordinates": [3.383035528597708, 6.5004080571965215], "type": "Point"}, "id": "14", "properties": {"__folium_color": "red", "area_km2": 20.18715946918, "lga": "Lagos Mainland", "shapeID": "84004449B16278923839149", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.3497845852949504, 6.531958496317358, 3.3497845852949504, 6.531958496317358], "geometry": {"coordinates": [3.3497845852949504, 6.531958496317358], "type": "Point"}, "id": "15", "properties": {"__folium_color": "red", "area_km2": 16.963852785952465, "lga": "Mushin", "shapeID": "84004449B96719274875010", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.1573412787171558, 6.455474933000764, 3.1573412787171558, 6.455474933000764], "geometry": {"coordinates": [3.1573412787171558, 6.455474933000764], "type": "Point"}, "id": "16", "properties": {"__folium_color": "red", "area_km2": 171.90885354512346, "lga": "Ojo", "shapeID": "84004449B67768216997954", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.3134058739481356, 6.538973539124904, 3.3134058739481356, 6.538973539124904], "geometry": {"coordinates": [3.3134058739481356, 6.538973539124904], "type": "Point"}, "id": "17", "properties": {"__folium_color": "red", "area_km2": 54.00095905378661, "lga": "Oshodi/Isolo", "shapeID": "84004449B79945760705311", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.3830789263541923, 6.538122869611924, 3.3830789263541923, 6.538122869611924], "geometry": {"coordinates": [3.3830789263541923, 6.538122869611924], "type": "Point"}, "id": "18", "properties": {"__folium_color": "red", "area_km2": 10.313419170911532, "lga": "Shomolu", "shapeID": "84004449B52501720527002", "state": "Lagos"}, "type": "Feature"}, {"bbox": [3.3465123587833254, 6.492923493796584, 3.3465123587833254, 6.492923493796584], "geometry": {"coordinates": [3.3465123587833254, 6.492923493796584], "type": "Point"}, "id": "19", "properties": {"__folium_color": "red", "area_km2": 20.1096146961921, "lga": "Surulere", "shapeID": "84004449B42525369352052", "state": "Lagos"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_519554a5a87fcffd317c0585a87690b3.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["lga"];
+    let aliases = ["lga"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_519554a5a87fcffd317c0585a87690b3.addTo(map_6352812195ac33e263d79814c9d770af);
+        
+</script>
+</html>
